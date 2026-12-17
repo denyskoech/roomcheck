@@ -55,7 +55,7 @@ function renderMap({ all, best }) {
     }
     const selected = best?.room.id === room.id;
     button.className = 'space ' + status.state + (selected ? ' suggested' : '');
-    const name = room.name + ', ' + labels[status.state] + '. ' + (reason || status.reason);
+    const name = room.name + ', ' + (reason ? labels[status.state] + '. ' + reason : status.reason);
     button.setAttribute('aria-label', name + (selected ? '. Best fit' : ''));
     button.title = name;
     button.innerHTML = `<span>${statusMark(status.state)}${room.name}</span>`;
@@ -127,8 +127,9 @@ function render() {
   renderMap(result);
   const title = count + (count === 1 ? ' match' : ' matches');
   $('#match-title').textContent = state.show ? 'All rooms · ' + title : title;
-  $('#announce').textContent = title + (best ? '. Best fit is ' + best.room.name : '. ' + noMatch()) +
-    (state.outage ? '. Harbor sensor offline.' : '');
+  const summary = best ? 'Best fit is ' + best.room.name + '.' : noMatch();
+  $('#announce').textContent = title + '. ' + summary + (state.outage ? ' Harbor sensor offline.' : '');
+  $('#map-match').textContent = best ? 'Best fit · ' + best.room.name : 'No matches';
   const list = state.show ? [...matches, ...all.filter(item => item.reason)] : matches;
   const empty = count > 0 ? '' : `<div class="empty panel">${icon('layers')}<h3>No rooms fit</h3>
     <p>${noMatch()}</p><button class="outline" id="clear">Reset filters</button></div>`;
@@ -152,6 +153,7 @@ function openDialog(title, body) {
 function calendarLine(room) {
   const ranges = room.bookings.map(([start, end]) => [start, end, 'Reserved']);
   if (booking?.id === room.id) ranges.push([booking.start, booking.end, 'Yours']);
+  ranges.sort((a, b) => a[0] - b[0]);
   const segments = ranges.map(([start, end, label]) => {
     const from = Math.max(start, NOW);
     const to = Math.min(end, END);
@@ -225,7 +227,7 @@ function showHelp() {
     <h3>Try the boundary</h3>
     <p>With four people and 30 minutes, Harbor is an exact fit. Another booking starts at 10:30. Change the duration to 45 minutes and Cloud takes its place.</p>
     <h3>Test a sensor failure</h3>
-    <p>Switch on the outage. Harbor still has an empty reading, but we can’t trust it. Offline, missing and older readings (over ${MAX_AGE} minutes) count as unknown.</p>
+    <p>Switch on the outage. Harbor still has an empty reading, but we can’t trust it. Offline, missing and readings older than ${MAX_AGE} minutes count as unknown.</p>
     <h3>How rooms are ranked</h3>
     <p>The smallest suitable room wins. For equal capacities, the room with the most time free wins. A final ID comparison keeps ties stable.</p>
     <p class="fine">Bookings stay in this tab until reload. Copied links include the filters and outage setting only.</p>

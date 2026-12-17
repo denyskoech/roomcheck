@@ -1,5 +1,7 @@
 # Roomcheck
 
+[**Open the demo**](https://denyskoech.github.io/roomcheck/) · [Simulate a sensor outage](https://denyskoech.github.io/roomcheck/?outage=1) · [Try a 45-minute meeting](https://denyskoech.github.io/roomcheck/?minutes=45)
+
 Can four people use Harbor for half an hour if another meeting starts at 10:30? What if the room sensor just went offline?
 
 Roomcheck answers both questions on a floor plan of a fictional office in Tampere. It compares recent occupancy signals with the calendar, then picks the smallest room that fits the whole meeting.

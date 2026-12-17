@@ -131,6 +131,7 @@ output { font-size: 1.035rem; font-variant-numeric: tabular-nums; font-weight: 6
 .map-foot { padding: .7rem 1.32rem 1rem; font-size: .875rem; color: var(--muted) }
 .map-foot span { gap: .45rem }
 .map-foot svg { width: 16px }
+#map-match { color: #2248be; font-weight: 600; white-space: nowrap }
 .simulation { margin-top: 1rem; padding: 1.06rem 1.28rem; gap: .92rem }
 .simulation h2 { font-size: 1.02rem; letter-spacing: -.02em }
 .simulation p { font-size: .89rem; margin-top: .18rem }
@@ -214,7 +215,7 @@ body:has(dialog[open]) { overflow: hidden }
   .board { grid-template-columns: 1.21fr 1fr; gap: 1rem }
   .map-head { flex-wrap: wrap; padding-top: .8rem; gap: .4rem }
   .legend { width: 100%; order: 3; gap: 1rem; font-size: .88rem }
-  .map-foot .quiet { display: none }
+  .map-foot { gap: .45rem; flex-wrap: wrap }
   .card .row { align-items: flex-start }
   .filters { grid-template-columns: 1fr 2.08fr 1.8fr; gap: 2vw }
   .equipment { gap: .4rem }
@@ -270,6 +271,7 @@ body:has(dialog[open]) { overflow: hidden }
   .map-head { flex-wrap: wrap; gap: .26rem }
   .legend { width: 100%; order: 3; font-size: .85rem }
   .map-foot { padding: .42rem .88rem .8rem; font-size: .82rem }
+  .map-foot svg { display: none }
   #map-home { margin: .12rem .38rem 0 }
   .map-head h2, .result-top h2 { font-size: 1.1rem }
   .simulation h2 { font-size: .95rem }
