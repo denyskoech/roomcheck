@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Find a meeting room for your team, check the floor plan and simulate an offline sensor in a fictional Tampere office.">
+  <title>Roomcheck · Find a room</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to room finder</a>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><img src="icon.svg" alt="" width="36" height="36">Roomcheck</div>
+      <nav aria-label="Demo">
+        <button id="info" class="plain"><i data-icon="info"></i>How it works</button>
+        <button id="booking" class="outline"><i data-icon="calendar"></i>My booking<span id="book-count" hidden>1</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="heading">
+      <div>
+        <div class="location"><i data-icon="pin"></i>Tampere studio<span>·</span>Floor 2</div>
+        <h1>Find a room</h1>
+      </div>
+      <div class="tools">
+        <span class="clock"><i data-icon="clock"></i>10:00 <span>Demo time</span></span>
+        <button class="plain" id="reset"><i data-icon="reset"></i>Reset</button>
+      </div>
+    </div>
+    <section class="filters panel" aria-label="Meeting details">
+      <div class="filter">
+        <h2 id="people-title">People</h2>
+        <div class="stepper" role="group" aria-labelledby="people-title">
+          <button id="less" aria-label="Remove one person"><i data-icon="minus"></i></button>
+          <output id="people" aria-label="Number of people">4</output>
+          <button id="more" aria-label="Add one person"><i data-icon="plus"></i></button>
+        </div>
+      </div>
+      <fieldset class="filter">
+        <legend>Duration</legend>
+        <div id="times" class="segments">
+          <label><input type="radio" name="minutes" value="15"><span>15 min</span></label>
+          <label><input type="radio" name="minutes" value="30" checked><span>30 min</span></label>
+          <label><input type="radio" name="minutes" value="45"><span>45 min</span></label>
+          <label><input type="radio" name="minutes" value="60"><span>60 min</span></label>
+        </div>
+      </fieldset>
+      <div class="filter">
+        <h2 id="equipment-title">Equipment</h2>
+        <div class="equipment" role="group" aria-labelledby="equipment-title">
+          <button id="screen" class="outline" aria-pressed="false"><i data-icon="screen"></i>Screen</button>
+          <button id="camera" class="outline" aria-pressed="false"><i data-icon="camera"></i>Camera</button>
+        </div>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to see the floor plan and try the room finder.</noscript>
+    <section id="reserved" class="notice" hidden>
+      <i data-icon="check"></i><div id="confirmation"></div><button id="manage" class="plain">Manage booking</button>
+    </section>
+    <div class="board">
+      <div class="left">
+        <section class="map panel" aria-labelledby="map-title">
+          <div class="map-head">
+            <h2 id="map-title">Floor plan</h2>
+            <div class="legend" id="legend" aria-label="Room status now"></div>
+            <button type="button" class="plain expand" id="expand" aria-label="Expand floor plan" title="Expand floor plan"><i data-icon="expand"></i></button>
+          </div>
+          <div id="map-home">
+            <div id="plan" class="plan" role="group" aria-label="Floor 2. Choose any room for details"></div>
+          </div>
+          <div class="map-foot"><span><i data-icon="cursor"></i>Choose any space to see its status.</span><span class="quiet">8 spaces</span></div>
+        </section>
+        <section class="simulation panel" aria-labelledby="sim-title">
+          <div class="sensor-icon" id="signal"><i data-icon="wifi"></i></div>
+          <div><h2 id="sim-title">Simulate a sensor outage</h2><p id="sim-description">Disconnect Harbor and watch the recommendation change.</p></div>
+          <button type="button" id="outage" role="switch" aria-label="Disconnect Harbor sensor" aria-checked="false" aria-describedby="sim-description"><span></span></button>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="match-title">
+        <div class="row result-top">
+          <h2 id="match-title">Matching rooms</h2>
+          <label class="show"><input type="checkbox" id="show"> Show all</label>
+        </div>
+        <div role="status" id="announce" class="sr"></div>
+        <div id="cards"></div>
+      </section>
+    </div>
+    <footer>
+      <span>Fictional office · Bookings reset on reload</span>
+      <div>
+        <button class="plain" id="share"><i data-icon="link"></i>Copy scenario</button>
+        <a href="https://github.com/denyskoech/roomcheck" class="plain" target="_blank" rel="noopener"><i data-icon="code"></i>Source code</a>
+      </div>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="modal-title">
+    <div class="row modal-head"><h2 id="modal-title"></h2><button class="plain" aria-label="Close dialog" id="close" autofocus><i data-icon="close"></i></button></div>
+    <div id="body"></div>
+  </dialog>
+  <dialog id="map-dialog" aria-labelledby="expanded-title">
+    <div class="row modal-head"><h2 id="expanded-title">Floor 2</h2><button class="plain" aria-label="Close expanded floor plan" id="collapse" autofocus><i data-icon="close"></i></button></div>
+    <div id="expanded"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" fill="none">
+  <title>Floor plan of the Tampere studio</title>
+  <defs>
+    <pattern id="tile" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#e0e5e9" stroke-width="1"/></pattern>
+    <g id="chair" stroke="#8495a7" stroke-width="1.7" fill="#e1e7ee">
+      <rect x="-15" y="-13" width="30" height="26" rx="8"/>
+      <path d="M-15-5Q-16-13-9-15H9Q16-13 15-5" fill="#a9b8c5"/>
+      <rect x="-7" y="-8" width="14" height="2" rx="1" stroke="none" fill="#fff"/>
+    </g>
+    <g id="small">
+      <use href="#chair" x="-35" y="-49"/><use href="#chair" x="35" y="-49"/>
+      <g transform="scale(1 -1)"><use href="#chair" x="-35" y="-49"/><use href="#chair" x="35" y="-49"/></g>
+      <rect x="-73" y="-34" width="146" height="73" rx="24" fill="#344454" opacity=".09"/>
+      <rect x="-73" y="-37" width="146" height="74" rx="24" fill="#fff" stroke="#a3b2c2" stroke-width="2"/>
+      <rect x="-11" y="-5" width="22" height="10" rx="4" fill="#cfdae2"/>
+    </g>
+    <g id="medium">
+      <use href="#small"/>
+      <use href="#chair" transform="translate(-86) rotate(-90)"/>
+      <use href="#chair" transform="translate(86) rotate(90)"/>
+    </g>
+    <g id="large">
+      <g id="three">
+        <use href="#chair" x="-57" y="-49"/><use href="#chair" y="-49"/><use href="#chair" x="57" y="-49"/>
+      </g>
+      <use href="#three" transform="scale(1 -1)"/>
+      <use href="#chair" transform="translate(-103) rotate(-90)"/>
+      <use href="#chair" transform="translate(103) rotate(90)"/>
+      <rect x="-90" y="-37" width="180" height="74" rx="30" stroke="#a3b2c2" stroke-width="2" fill="#fff"/>
+      <rect x="-11" y="-5" width="22" height="10" rx="4" fill="#d2dae2"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 1 Q-14-12-3-24 Q10-14 0 1" fill="#86bfa7" stroke="#589f89" stroke-width="1.3"/>
+      <path d="M0 1L-2-17" stroke="#579881" stroke-width="1.3"/>
+    </g>
+    <g id="plant">
+      <circle cy="3" r="18" fill="#3a5e5f" opacity=".14"/>
+      <circle r="15" stroke="#95b5b0" stroke-width="2" fill="#fff"/>
+      <use href="#leaf"/><use href="#leaf" transform="rotate(65)"/><use href="#leaf" transform="rotate(120)"/>
+      <use href="#leaf" transform="rotate(190)"/><use href="#leaf" transform="rotate(242)"/><use href="#leaf" transform="rotate(306)"/>
+      <g transform="scale(.68) rotate(35)"><use href="#leaf"/><use href="#leaf" transform="rotate(95)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(275)"/></g>
+    </g>
+    <g id="sofa" stroke="#98abbc" stroke-width="1.8" fill="#dce5eb">
+      <rect width="138" height="45" x="-69" y="-22" rx="12"/><rect width="40" height="32" x="-60" y="-11" rx="6"/><rect width="40" height="32" x="-20" y="-11" rx="6"/><rect width="40" height="32" x="20" y="-11" rx="6"/>
+      <path d="M-64-10H64"/>
+    </g>
+    <g id="bench">
+      <use href="#chair" x="-31" y="-32"/><use href="#chair" x="31" y="-32"/>
+      <rect width="120" height="43" x="-60" y="-21" rx="5" stroke="#a6b4c3" fill="white" stroke-width="2"/>
+      <path d="M0-21V22" stroke="#b6c1cc" stroke-width="2"/>
+      <g stroke="#91a2b3" stroke-width="4" stroke-linecap="round"><path d="M-45 12h30m30 0h30"/></g>
+      <g fill="#e3eaf0"><rect x="-41" y="-7" width="22" height="10" rx="2"/><rect x="19" y="-7" width="22" height="10" rx="2"/></g>
+    </g>
+    <g id="door" stroke="#91a4b7" stroke-width="1.9"><path d="M0 0V-45"/><path d="M0-45 A45 45 0 0 1 45 0" stroke-dasharray="4 3"/></g>
+    <g id="windows" stroke="#8da7bd" stroke-width="1.7" fill="#fff">
+      <rect x="85" y="12" width="148" height="8" rx="2"/><rect x="377" y="12" width="148" height="8" rx="2"/><rect x="667" y="12" width="148" height="8" rx="2"/>
+      <path d="M85 16H233M377 16H525M667 16H815M159 12V20M451 12V20M741 12V20"/>
+    </g>
+    <g id="display" stroke="#637990" stroke-width="7" stroke-linecap="round"><path d="M-28 0H28"/></g>
+  </defs>
+  <!-- The six meeting rooms are open to the corridor through hinged doors. -->
+  <path d="M16 207H884V226H657V373H884V393H16Z" fill="#f3f6f9"/>
+  <path d="M16 207H884V226H657V373H884V393H16Z" fill="url(#tile)"/>
+  <g stroke="#64798e" stroke-width="6" stroke-linejoin="round" stroke-linecap="square">
+    <path d="M16 262V16H884V260 M16 338V584H884V340"/>
+    <path d="M16 207H220 M265 207H365 M410 207H657 M702 207H884 M304 16V207 M596 16V207"/>
+    <path d="M16 393H220 M265 393H365 M410 393H657 M702 393H884 M304 393V584 M596 393V584"/>
+    <path d="M16 206V264M16 336V394M884 207V393"/>
+  </g>
+  <use href="#windows"/><use href="#windows" transform="translate(0 600) scale(1 -1)"/>
+  <use href="#door" transform="translate(265 207) scale(-1 1)"/>
+  <use href="#door" x="365" y="207"/><use href="#door" x="657" y="207"/>
+  <use href="#door" transform="translate(265 393) scale(-1 -1)"/>
+  <use href="#door" transform="translate(365 393) scale(1 -1)"/>
+  <use href="#door" transform="translate(657 393) scale(1 -1)"/>
+  <use href="#small" x="160" y="107"/><use href="#medium" x="450" y="107"/><use href="#small" x="741" y="107"/>
+  <use href="#medium" x="160" y="493"/><use href="#small" x="450" y="493"/><use href="#large" x="741" y="493"/>
+  <use href="#plant" x="50" y="52"/><use href="#plant" x="560" y="53"/><use href="#plant" x="848" y="53"/>
+  <use href="#plant" x="52" y="549"/><use href="#plant" x="555" y="548"/><use href="#plant" x="845" y="548"/>
+  <use href="#display" transform="translate(26 108) rotate(90)"/><use href="#display" transform="translate(585 110) rotate(90)"/>
+  <use href="#display" transform="translate(873 106) rotate(90)"/><use href="#display" transform="translate(27 487) rotate(90)"/>
+  <use href="#display" transform="translate(316 492) rotate(90)"/><use href="#display" transform="translate(874 489) rotate(90)"/>
+  <!-- Shared workbench, lounge and two enclosed pods. -->
+  <use href="#bench" x="141" y="277"/><use href="#bench" transform="translate(141 323) scale(1 -1)"/>
+  <use href="#plant" x="48" y="234"/><use href="#plant" x="48" y="364"/>
+  <rect x="286" y="224" width="314" height="150" rx="34" fill="#e8eef3"/>
+  <use href="#sofa" x="439" y="255"/><use href="#sofa" transform="translate(439 345) rotate(180)"/>
+  <ellipse cx="437" cy="300" rx="45" ry="17" stroke="#b0bfce" stroke-width="2" fill="#fff"/>
+  <circle cx="417" cy="300" r="7" fill="#92bbab"/><path d="M442 290L463 294L460 308L439 304Z" fill="#d9e3ed"/>
+  <use href="#plant" x="323" y="269"/><use href="#plant" x="562" y="330"/>
+  <g fill="white" stroke="#adbdc9" stroke-width="2">
+    <rect x="308" y="310" width="46" height="42" rx="14" transform="rotate(29 331 331)"/>
+    <rect x="529" y="242" width="46" height="42" rx="14" transform="rotate(29 552 263)"/>
+  </g>
+  <g stroke="#64798e" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M657 373V226H884M657 373H884M770 226V373"/>
+  </g>
+  <path d="M678 373H730M800 373H852" stroke="#fff" stroke-width="6"/>
+  <path d="M680 369H720M802 369H842" stroke="#8195a5" stroke-width="2"/>
+  <use href="#chair" x="713" y="260"/><use href="#chair" x="826" y="260"/>
+  <use href="#chair" transform="translate(826 340) rotate(180)"/>
+  <g fill="white" stroke="#afbdc8" stroke-width="2"><rect x="677" y="276" width="74" height="45" rx="9"/><rect x="790" y="276" width="74" height="45" rx="9"/></g>
+</svg>
