@@ -129,7 +129,8 @@ function render() {
   $('#match-title').textContent = state.show ? 'All rooms · ' + title : title;
   const summary = best ? 'Best fit is ' + best.room.name + '.' : noMatch();
   $('#announce').textContent = title + '. ' + summary + (state.outage ? ' Harbor sensor offline.' : '');
-  $('#map-match').textContent = best ? 'Best fit · ' + best.room.name : 'No matches';
+  const mapMatch = $('#map-match');
+  if (mapMatch) mapMatch.textContent = best ? 'Best fit · ' + best.room.name : 'No matches';
   const list = state.show ? [...matches, ...all.filter(item => item.reason)] : matches;
   const empty = count > 0 ? '' : `<div class="empty panel">${icon('layers')}<h3>No rooms fit</h3>
     <p>${noMatch()}</p><button class="outline" id="clear">Reset filters</button></div>`;
