@@ -1,0 +1,51 @@
+import { useState } from 'react';
+import { classify, summarise, cycle, type Reading } from './occupancy.ts';
+
+const scenarios = {
+  'Sensor gap': [2, 1, 0, null, null, 0, 3, 0],
+  'Quiet morning': [0, 0, 0, 0, 0, 0, 0, 0],
+  'Full outage': Array<null>(8).fill(null),
+};
+type Scenario = keyof typeof scenarios;
+const labels: Record<Reading, string> = { occupied: 'In use', empty: 'Empty', missing: 'No data' };
+function clock(slot: number) {
+  const minutes = 540 + slot * 15;
+  return String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
+}
+function percent(value: number | null) {
+  return value == null ? 'Unknown' : value + '%';
+}
+
+export function Timeline() {
+  const [values, setValues] = useState(() => scenarios['Sensor gap'].map(classify));
+  const stats = summarise(values);
+  const known = stats.occupied + stats.empty;
+  function change(index: number) {
+    setValues(before => before.map((value, i) => i === index ? cycle(value) : value));
+  }
+  return <section className="signal" aria-label="Interactive occupancy timeline">
+    <div className="presets" role="group" aria-label="Load an example">
+      {(Object.keys(scenarios) as Scenario[]).map(name =>
+        <button key={name} onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
+      )}
+    </div>
+    <p>Select any 15 minute interval to change its reading.</p>
+    <div className="slots">
+      {values.map((reading, i) =>
+        <button key={i} className={reading} onClick={() => change(i)}
+          aria-label={clock(i) + ' to ' + clock(i + 1) + ', ' + labels[reading] + '. Change to ' + labels[cycle(reading)]}>
+          <span>{clock(i)}</span><strong>{labels[reading]}</strong>
+        </button>
+      )}
+    </div>
+    <div role="status" aria-atomic="true">
+      <dl>
+        <div><dt>Observed occupancy</dt><dd>{percent(stats.occupancy)}</dd></div>
+        <div><dt>Sensor coverage</dt><dd>{percent(stats.coverage)}</dd></div>
+      </dl>
+      <p>{known === 0 ? 'No readings arrived. We cannot tell whether the room was used.' :
+        'The room was in use for ' + stats.occupied * 15 + ' of the ' + known * 15 + ' observed minutes.'}
+        {known > 0 && stats.missing > 0 && ' The remaining ' + stats.missing * 15 + ' minutes are unknown.'}</p>
+    </div>
+  </section>;
+}

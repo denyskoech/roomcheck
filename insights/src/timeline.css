@@ -1,0 +1,15 @@
+.signal{background:#e8f3ed;color:#153832;border-radius:20px;padding:clamp(16px,3vw,40px);font:1rem/1.5 DM,system-ui,sans-serif}
+.signal .presets{display:flex;flex-wrap:wrap;gap:8px}
+.signal button{cursor:pointer;font:inherit;color:inherit;border:1px solid #87a89b;font-weight:600;background:white;margin:0;padding:9px 16px;border-radius:24px}
+.signal button:hover{border-color:#123d32;box-shadow:0 0 0 1px #123d32}
+.signal button:focus-visible{outline:3px solid #b94a0a;outline-offset:3px}
+.signal .slots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-block:1.5rem}
+.signal .slots button{padding:10px 0 15px;border-radius:9px;min-height:110px;display:grid;align-content:space-between;font-size:clamp(.875rem,1.3vw,1.05rem);font-variant-numeric:tabular-nums}
+.signal .slots .occupied{background:#00634f;color:white;border-color:#00634f}
+.signal .slots .missing{background:repeating-linear-gradient(130deg,#f9edda,#f9edda 7px,#f5e1c4 7px,#f5e1c4 10px);color:#733611;border-color:#bb9365}
+.signal dl{display:flex;gap:clamp(14px,5vw,85px);border-top:1px solid #9db8aa;padding-top:1.4rem}
+.signal dd{margin:0;font:normal clamp(1.7rem,5vw,3.8rem)/1.35 Fraunces,Georgia,serif}
+.signal p{margin:1rem 0 0;max-width:62ch}
+.signal dt{font-size:.94rem}
+@media(max-width:790px){.signal .slots{grid-template-columns:repeat(4,1fr)}.signal .slots button{min-height:84px}.signal button{padding:7px 10px;font-size:.88rem}}
+@media(max-width:395px){.signal .slots{grid-template-columns:repeat(2,1fr)}.signal .slots button{min-height:62px;padding:5px}.signal dl{flex-direction:column}}

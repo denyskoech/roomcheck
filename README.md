@@ -18,6 +18,10 @@ Roomcheck answers both questions on a floor plan of a fictional office in Tamper
 
 Select **Show all** to read the reason for every exclusion. **Copy scenario** shares the filters and outage setting. The booking stays in your tab.
 
+## Occupancy timeline
+
+[React and TypeScript example](insights/) · Change a reading and compare observed occupancy with sensor coverage. The chart uses a separate set of fictional samples.
+
 ## Read the code
 
 - [Office data](docs/office.js) fixes the clock at 10:00 and defines eight rooms and pods. No live sensors, external accounts or keys are involved.
