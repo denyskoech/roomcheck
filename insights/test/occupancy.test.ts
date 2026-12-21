@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { classify, summarise, cycle, type Reading } from '../src/occupancy.ts';
+
+test('a count of zero is a valid observation', () => {
+  assert.equal(classify(0), 'empty');
+  assert.equal(classify(3), 'occupied');
+});
+
+test('bad sensor values cannot silently become empty rooms', () => {
+  for (const value of [null, undefined, '0', false, -1, 0.1, Infinity, NaN, {}]) {
+    assert.equal(classify(value), 'missing');
+  }
+});
+
+test('missing samples reduce coverage without diluting occupancy', () => {
+  assert.deepEqual(summarise([1, 0, null, 2].map(classify)), {
+    occupied: 2, empty: 1, missing: 1, coverage: 75, occupancy: 67,
+  });
+});
+
+test('an outage, a quiet day and an empty time range have different meanings', () => {
+  assert.equal(summarise(['missing']).occupancy, null);
+  assert.equal(summarise(['missing']).coverage, 0);
+  assert.equal(summarise(['empty']).occupancy, 0);
+  assert.equal(summarise([]).coverage, null);
+  assert.equal(summarise([]).occupancy, null);
+});
+
+test('every timeline cell can return to its starting state', () => {
+  const states: Reading[] = ['occupied', 'empty', 'missing'];
+  for (const a of states) {
+    assert.equal(new Set([a, cycle(a), cycle(cycle(a))]).size, 3);
+    assert.equal(cycle(cycle(cycle(a))), a);
+  }
+});
+
+test('all eight slot timelines conserve the number of observations', () => {
+  const values: Reading[] = ['occupied', 'empty', 'missing'];
+  for (let n = 0; n < 3 ** 8; n++) {
+    const slots = Array.from({length: 8}, (_, i) => values[Math.floor(n / 3 ** i) % 3]!);
+    const result = summarise(slots);
+    const valid = slots.filter(s => s !== 'missing');
+    assert.equal(result.occupied + result.empty + result.missing, slots.length);
+    assert.equal(result.coverage, Math.round(100 * valid.length / slots.length));
+    assert.equal(result.occupancy === null, valid.length === 0);
+  }
+});

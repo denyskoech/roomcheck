@@ -1,0 +1,23 @@
+{
+  "name": "roomcheck-readings",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "build": "npm run check && esbuild src/main.tsx --bundle --minify --outfile=public/chart.js",
+    "start": "npm run build && esbuild --servedir=public --serve=127.0.0.1:8080"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.27.3",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3"
+  }
+}
