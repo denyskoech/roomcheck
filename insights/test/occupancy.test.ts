@@ -35,14 +35,19 @@ test('every timeline cell can return to its starting state', () => {
   }
 });
 
-test('all eight slot timelines conserve the number of observations', () => {
+test('all eight-slot timelines count every slot for coverage and only known slots for occupancy', () => {
   const values: Reading[] = ['occupied', 'empty', 'missing'];
   for (let n = 0; n < 3 ** 8; n++) {
     const slots = Array.from({length: 8}, (_, i) => values[Math.floor(n / 3 ** i) % 3]!);
     const result = summarise(slots);
     const valid = slots.filter(s => s !== 'missing');
+    const occupied = valid.filter(s => s === 'occupied').length;
     assert.equal(result.occupied + result.empty + result.missing, slots.length);
     assert.equal(result.coverage, Math.round(100 * valid.length / slots.length));
-    assert.equal(result.occupancy === null, valid.length === 0);
+    assert.equal(
+      result.occupancy,
+      valid.length === 0 ? null : Math.round(100 * occupied / valid.length),
+      slots.join(', '),
+    );
   }
 });
