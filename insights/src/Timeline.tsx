@@ -26,13 +26,13 @@ export function Timeline() {
   return <section className="signal" aria-label="Interactive occupancy timeline">
     <div className="presets" role="group" aria-label="Load an example">
       {(Object.keys(scenarios) as Scenario[]).map(name =>
-        <button key={name} onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
+        <button type="button" key={name} onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
       )}
     </div>
     <p>Select any 15 minute interval to change its reading.</p>
     <div className="slots">
       {values.map((reading, i) =>
-        <button key={i} className={reading} onClick={() => change(i)}
+        <button type="button" key={i} className={reading} onClick={() => change(i)}
           aria-label={clock(i) + ' to ' + clock(i + 1) + ', ' + labels[reading] + '. Change to ' + labels[cycle(reading)]}>
           <span>{clock(i)}</span><strong>{labels[reading]}</strong>
         </button>
