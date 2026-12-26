@@ -9,6 +9,7 @@
 .signal .slots .missing{background:repeating-linear-gradient(130deg,#f9edda,#f9edda 7px,#f5e1c4 7px,#f5e1c4 10px);color:#733611;border-color:#bb9365}
 .signal dl{display:flex;gap:clamp(14px,5vw,85px);border-top:1px solid #9db8aa;padding-top:1.4rem}
 .signal dd{margin:0;font:normal clamp(1.7rem,5vw,3.8rem)/1.35 Fraunces,Georgia,serif}
+.signal .coverage-count{display:block;font:0.94rem/1.5 system-ui,sans-serif}
 .signal p{margin:1rem 0 0;max-width:62ch}
 .signal dt{font-size:.94rem}
 @media(max-width:790px){.signal .slots{grid-template-columns:repeat(4,1fr)}.signal .slots button{min-height:84px}.signal button{padding:7px 10px;font-size:.88rem}}

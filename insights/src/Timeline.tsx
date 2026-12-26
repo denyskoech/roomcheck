@@ -41,7 +41,13 @@ export function Timeline() {
     <div role="status" aria-atomic="true">
       <dl>
         <div><dt>Observed occupancy</dt><dd>{percent(stats.occupancy)}</dd></div>
-        <div><dt>Sensor coverage</dt><dd>{percent(stats.coverage)}</dd></div>
+        <div>
+          <dt>Sensor coverage</dt>
+          <dd>
+            {percent(stats.coverage)}{' '}
+            <small className="coverage-count">{known} of {values.length} intervals recorded</small>
+          </dd>
+        </div>
       </dl>
       <p>{known === 0 ? 'No readings arrived. We cannot tell whether the room was used.' :
         'The room was in use for ' + stats.occupied * 15 + ' of the ' + known * 15 + ' observed minutes.'}
