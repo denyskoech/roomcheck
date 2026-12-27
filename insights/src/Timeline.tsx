@@ -31,12 +31,16 @@ export function Timeline() {
     </div>
     <p>Select any 15 minute interval to change its reading.</p>
     <div className="slots">
-      {values.map((reading, i) =>
-        <button type="button" key={i} className={reading} onClick={() => change(i)}
-          aria-label={`${clock(i)} ${labels[reading]}. Until ${clock(i + 1)}. Change to ${labels[cycle(reading)]}`}>
-          <span>{clock(i)}</span><strong>{labels[reading]}</strong>
-        </button>
-      )}
+      {values.map((reading, i) => {
+        const start = clock(i);
+        const end = clock(i + 1);
+        return (
+          <button type="button" key={i} className={reading} onClick={() => change(i)}
+            aria-label={`${start}–${end} ${labels[reading]}. Change to ${labels[cycle(reading)]}`}>
+            <span>{start}–<wbr />{end}</span><strong>{labels[reading]}</strong>
+          </button>
+        );
+      })}
     </div>
     <div role="status" aria-atomic="true">
       <dl>
