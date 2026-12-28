@@ -15,4 +15,5 @@ test('initial timeline describes the gaps and both denominators', () => {
   assert.match(html, /Observed occupancy<\/dt><dd>50%/);
   assert.match(html, /Sensor coverage<\/dt><dd>75% <small class="coverage-count">6 of 8 intervals recorded<\/small><\/dd>/);
   assert.match(html, /45 of the 90 observed minutes/);
+  assert.match(html, /Longest gap: 30 minutes\./);
 });

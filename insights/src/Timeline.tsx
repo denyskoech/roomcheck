@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { classify, summarise, cycle, type Reading } from './occupancy.ts';
+import { classify, summarise, cycle, longestGap, type Reading } from './occupancy.ts';
 
 const scenarios = {
   'Sensor gap': [2, 1, 0, null, null, 0, 3, 0],
@@ -8,8 +8,9 @@ const scenarios = {
 };
 type Scenario = keyof typeof scenarios;
 const labels: Record<Reading, string> = { occupied: 'In use', empty: 'Empty', missing: 'No data' };
+const intervalMinutes = 15;
 function clock(slot: number) {
-  const minutes = 540 + slot * 15;
+  const minutes = 540 + slot * intervalMinutes;
   return String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
 }
 function percent(value: number | null) {
@@ -29,7 +30,7 @@ export function Timeline() {
         <button type="button" key={name} onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
       )}
     </div>
-    <p>Select any 15 minute interval to change its reading.</p>
+    <p>Select any {intervalMinutes}-minute interval to change its reading.</p>
     <div className="slots">
       {values.map((reading, i) => {
         const start = clock(i);
@@ -54,8 +55,9 @@ export function Timeline() {
         </div>
       </dl>
       <p>{known === 0 ? 'No readings arrived. We cannot tell whether the room was used.' :
-        'The room was in use for ' + stats.occupied * 15 + ' of the ' + known * 15 + ' observed minutes.'}
-        {known > 0 && stats.missing > 0 && ' The remaining ' + stats.missing * 15 + ' minutes are unknown.'}</p>
+        'The room was in use for ' + stats.occupied * intervalMinutes + ' of the ' + known * intervalMinutes + ' observed minutes.'}
+        {known > 0 && stats.missing > 0 && ' The remaining ' + stats.missing * intervalMinutes + ' minutes are unknown.'}
+        {stats.missing > 0 && ` Longest gap: ${longestGap(values) * intervalMinutes} minutes.`}</p>
     </div>
   </section>;
 }

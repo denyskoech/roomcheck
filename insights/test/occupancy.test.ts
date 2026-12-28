@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, summarise, cycle, type Reading } from '../src/occupancy.ts';
+import { classify, summarise, cycle, longestGap, type Reading } from '../src/occupancy.ts';
 
 test('a count of zero is a valid observation', () => {
   assert.equal(classify(0), 'empty');
@@ -25,6 +25,14 @@ test('an outage, a quiet day and an empty time range have different meanings', (
   assert.equal(summarise(['empty']).occupancy, 0);
   assert.equal(summarise([]).coverage, null);
   assert.equal(summarise([]).occupancy, null);
+});
+
+test('longest gap counts only consecutive missing readings', () => {
+  assert.equal(longestGap(['missing', 'empty', 'missing', 'missing', 'occupied', 'missing']), 2);
+  assert.equal(longestGap(['missing', 'empty', 'missing', 'missing']), 2);
+  assert.equal(longestGap(['missing', 'missing', 'missing']), 3);
+  assert.equal(longestGap(['empty', 'occupied']), 0);
+  assert.equal(longestGap([]), 0);
 });
 
 test('every timeline cell can return to its starting state', () => {

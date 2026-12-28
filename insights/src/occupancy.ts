@@ -32,6 +32,16 @@ export function summarise(readings: readonly Reading[]): Summary {
   };
 }
 
+export function longestGap(readings: readonly Reading[]): number {
+  let current = 0;
+  let longest = 0;
+  for (const reading of readings) {
+    current = reading === 'missing' ? current + 1 : 0;
+    longest = Math.max(longest, current);
+  }
+  return longest;
+}
+
 export function cycle(value: Reading): Reading {
   const next: Record<Reading, Reading> = {
     occupied: 'empty', empty: 'missing', missing: 'occupied',
