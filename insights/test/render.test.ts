@@ -4,6 +4,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Timeline } from '../src/Timeline.tsx';
 
+test('the sensor readings group references the visible instructions', () => {
+  const html = renderToStaticMarkup(createElement(Timeline));
+  const instructions = html.match(/<p id="([^"]+)">Select any 15-minute interval to change its reading\.<\/p>/);
+  assert.ok(instructions);
+  assert.ok(html.includes(`role="group" aria-label="Sensor readings" aria-describedby="${instructions[1]}"`));
+});
+
 test('initial timeline describes the gaps and both denominators', () => {
   const html = renderToStaticMarkup(createElement(Timeline));
   assert.equal(html.match(/type="button"/g)?.length, 11);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { classify, summarise, cycle, longestGap, type Reading } from './occupancy.ts';
 
 const scenarios = {
@@ -18,6 +18,7 @@ function percent(value: number | null) {
 }
 
 export function Timeline() {
+  const instructionsId = useId();
   const [values, setValues] = useState(() => scenarios['Sensor gap'].map(classify));
   const stats = summarise(values);
   const known = stats.occupied + stats.empty;
@@ -30,8 +31,8 @@ export function Timeline() {
         <button type="button" key={name} onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
       )}
     </div>
-    <p>Select any {intervalMinutes}-minute interval to change its reading.</p>
-    <div className="slots">
+    <p id={instructionsId}>Select any {intervalMinutes}-minute interval to change its reading.</p>
+    <div className="slots" role="group" aria-label="Sensor readings" aria-describedby={instructionsId}>
       {values.map((reading, i) => {
         const start = clock(i);
         const end = clock(i + 1);
