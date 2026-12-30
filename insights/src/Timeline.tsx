@@ -7,6 +7,12 @@ const scenarios = {
   'Full outage': Array<null>(8).fill(null),
 };
 type Scenario = keyof typeof scenarios;
+export function matchingScenario(values: readonly Reading[]): Scenario | undefined {
+  return (Object.keys(scenarios) as Scenario[]).find(name => {
+    const samples = scenarios[name];
+    return samples.length === values.length && samples.every((count, i) => classify(count) === values[i]);
+  });
+}
 const labels: Record<Reading, string> = { occupied: 'In use', empty: 'Empty', missing: 'No data' };
 const intervalMinutes = 15;
 function clock(slot: number) {
@@ -45,6 +51,7 @@ export function Timeline() {
       })}
     </div>
     <div role="status" aria-atomic="true">
+      <p>Current readings: {matchingScenario(values) ?? 'Custom readings'}</p>
       <dl>
         <div><dt>Observed occupancy</dt><dd>{percent(stats.occupancy)}</dd></div>
         <div>

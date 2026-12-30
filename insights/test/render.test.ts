@@ -2,7 +2,21 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Timeline } from '../src/Timeline.tsx';
+import { matchingScenario, Timeline } from '../src/Timeline.tsx';
+import { cycle, type Reading } from '../src/occupancy.ts';
+
+test('preset matching follows the current readings rather than the last selected preset', () => {
+  const quiet: Reading[] = Array<Reading>(8).fill('empty');
+  assert.equal(matchingScenario(quiet), 'Quiet morning');
+  quiet[0] = cycle(quiet[0]!);
+  assert.equal(matchingScenario(quiet), undefined);
+  quiet[0] = cycle(cycle(quiet[0]!));
+  assert.equal(matchingScenario(quiet), 'Quiet morning');
+  assert.equal(matchingScenario(Array<Reading>(8).fill('missing')), 'Full outage');
+  assert.equal(matchingScenario(['empty']), undefined);
+  assert.equal(matchingScenario([...quiet, 'empty']), undefined);
+  assert.equal(matchingScenario([]), undefined);
+});
 
 test('the sensor readings group references the visible instructions', () => {
   const html = renderToStaticMarkup(createElement(Timeline));
@@ -13,6 +27,7 @@ test('the sensor readings group references the visible instructions', () => {
 
 test('initial timeline describes the gaps and both denominators', () => {
   const html = renderToStaticMarkup(createElement(Timeline));
+  assert.match(html, /Current readings: Sensor gap/);
   assert.equal(html.match(/type="button"/g)?.length, 11);
   assert.equal(html.match(/Change to /g)?.length, 8);
   assert.match(html, /aria-label="09:45–10:00 No data\. Change to In use"><span>09:45–<wbr\/>10:00<\/span><strong>No data<\/strong>/);
