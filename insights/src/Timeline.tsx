@@ -26,6 +26,7 @@ function percent(value: number | null) {
 export function Timeline() {
   const instructionsId = useId();
   const [values, setValues] = useState(() => scenarios['Sensor gap'].map(classify));
+  const activeScenario = matchingScenario(values);
   const stats = summarise(values);
   const known = stats.occupied + stats.empty;
   function change(index: number) {
@@ -34,7 +35,8 @@ export function Timeline() {
   return <section className="signal" aria-label="Interactive occupancy timeline">
     <div className="presets" role="group" aria-label="Load an example">
       {(Object.keys(scenarios) as Scenario[]).map(name =>
-        <button type="button" key={name} onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
+        <button type="button" key={name} aria-pressed={name === activeScenario}
+          onClick={() => setValues(scenarios[name].map(classify))}>{name}</button>
       )}
     </div>
     <p id={instructionsId}>Select any {intervalMinutes}-minute interval to change its reading.</p>
@@ -51,7 +53,7 @@ export function Timeline() {
       })}
     </div>
     <div role="status" aria-atomic="true">
-      <p>Current readings: {matchingScenario(values) ?? 'Custom readings'}</p>
+      <p>Current readings: {activeScenario ?? 'Custom readings'}</p>
       <dl>
         <div><dt>Observed occupancy</dt><dd>{percent(stats.occupancy)}</dd></div>
         <div>

@@ -18,6 +18,14 @@ test('preset matching follows the current readings rather than the last selected
   assert.equal(matchingScenario([]), undefined);
 });
 
+test('the matching preset is exposed as pressed without changing its label', () => {
+  const html = renderToStaticMarkup(createElement(Timeline));
+  assert.match(html, /<button type="button" aria-pressed="true">Sensor gap<\/button>/);
+  assert.match(html, /<button type="button" aria-pressed="false">Quiet morning<\/button>/);
+  assert.match(html, /<button type="button" aria-pressed="false">Full outage<\/button>/);
+  assert.equal(html.match(/aria-pressed="true"/g)?.length, 1);
+});
+
 test('the sensor readings group references the visible instructions', () => {
   const html = renderToStaticMarkup(createElement(Timeline));
   const instructions = html.match(/<p id="([^"]+)">Select any 15-minute interval to change its reading\.<\/p>/);
