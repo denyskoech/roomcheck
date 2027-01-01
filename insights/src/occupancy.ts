@@ -42,6 +42,17 @@ export function longestGap(readings: readonly Reading[]): number {
   return longest;
 }
 
+/** Count distinct outages, rather than individual missing intervals. */
+export function countGaps(readings: readonly Reading[]): number {
+  let gaps = 0;
+  let inGap = false;
+  for (const reading of readings) {
+    if (reading === 'missing' && !inGap) gaps++;
+    inGap = reading === 'missing';
+  }
+  return gaps;
+}
+
 export function cycle(value: Reading): Reading {
   const next: Record<Reading, Reading> = {
     occupied: 'empty', empty: 'missing', missing: 'occupied',

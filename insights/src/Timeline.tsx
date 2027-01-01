@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { classify, summarise, cycle, longestGap, type Reading } from './occupancy.ts';
+import { classify, summarise, cycle, longestGap, countGaps, type Reading } from './occupancy.ts';
 
 const scenarios = {
   'Sensor gap': [2, 1, 0, null, null, 0, 3, 0],
@@ -67,7 +67,7 @@ export function Timeline() {
       <p>{known === 0 ? 'No readings arrived. We cannot tell whether the room was used.' :
         'The room was in use for ' + stats.occupied * intervalMinutes + ' of the ' + known * intervalMinutes + ' observed minutes.'}
         {known > 0 && stats.missing > 0 && ' The remaining ' + stats.missing * intervalMinutes + ' minutes are unknown.'}
-        {stats.missing > 0 && ` Longest gap: ${longestGap(values) * intervalMinutes} minutes.`}</p>
+        {stats.missing > 0 && ` Sensor gaps: ${countGaps(values)}. Longest gap: ${longestGap(values) * intervalMinutes} minutes.`}</p>
     </div>
   </section>;
 }
